@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1634D2">
+<link rel="icon" type="image/png" href="img/embleme-petit.png">
+<link rel="canonical" href="https://varendel.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Varendel IA">
+<meta property="og:description" content="Varendel IA, logiciels sur mesure, espaces clients, automatisation, intégration et image de marque, grâce à l'intelligence artificielle. Vaud, Suisse.">
+<meta property="og:url" content="https://varendel.github.io/">
+<meta property="og:image" content="https://varendel.github.io/img/logo-complet.png">
+<title>Varendel IA · Logiciels sur mesure, automatisation et image de marque</title>
+<meta name="description" content="Varendel IA, logiciels sur mesure, espaces clients, automatisation, intégration et image de marque, grâce à l'intelligence artificielle. Vaud, Suisse.">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(polices/instrument-sans-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(polices/instrument-sans-500.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(polices/instrument-sans-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(polices/instrument-sans-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(polices/instrument-serif.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(polices/instrument-serif-italique.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+/* Varendel digital (28.11) : la version écran de la marque. Le logo (griffon, couronne, lettrage Cinzel) ne change pas ;
+   le logo reste le même partout ; seules les couleurs écran sont redéfinies : Instrument Sans gras et serré pour les titres, Instrument Serif italique pour l'accent,
+   fond noir traversé de nappes de bleu (nuit, marine, cobalt, ciel), cartes en tons de noir et de bleu, verre dépoli, objets d'or en studio. */
+:root{
+  --abysse:#030409; --nuit:#0B1433; --bleu:#0E1F5C; --azur:#2E5BFF;
+  --cobalt:#2E5BFF; --ciel:#36C2FF; --ciel-clair:#6FD0FF; --glace:#DDF1FF; --marine:#0B1A5C;
+  --or:#2E5BFF; --or-clair:#6FD0FF; --or-pale:#DDF1FF;
+  --creme:#F4F6FB; --encre:#0B1433; --ardoise:#4A5470;
+  --texte:#F3F6FF; --texte-doux:#B7C2DE; --filet:rgba(255,255,255,.11); --filet-fort:rgba(255,255,255,.22); --trait-clair:rgba(11,20,51,.1);
+  --rouge:#2E5BFF;
+  --titre:"Instrument Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --accent:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --corps:"Instrument Sans","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --r-carte:16px; --r-grand:28px; --r-pilule:999px;
+  --o-carte:0 1px 0 rgba(255,255,255,.06) inset,0 22px 50px rgba(0,0,20,.5),0 4px 12px rgba(0,0,20,.3);
+  --o-creme:0 4px 12px rgba(11,20,51,.07),0 2px 4px rgba(11,20,51,.05);
+  --o-creme-3:0 16px 38px rgba(11,20,51,.14),0 4px 10px rgba(11,20,51,.08);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--abysse);color:var(--texte);font-family:var(--corps);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--abysse)}
+/* profondeur : couches de bleu, lumière d'or en bas, grain d'impression */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(900px 700px at 6% -6%,rgba(46,91,255,.5),transparent 65%),
+  radial-gradient(760px 600px at 98% 8%,rgba(54,194,255,.18),transparent 65%),
+  radial-gradient(900px 700px at 100% 58%,rgba(46,91,255,.22),transparent 65%),
+  radial-gradient(900px 720px at 0% 82%,rgba(20,45,140,.35),transparent 65%),
+  radial-gradient(800px 600px at 60% 106%,rgba(54,194,255,.14),transparent 65%),
+  linear-gradient(180deg,#030409,#060B1E 50%,#030409)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titre);font-weight:600;letter-spacing:-.005em;line-height:1.06;text-wrap:balance;margin:0}
+em.or{font-style:italic;font-weight:600;color:var(--or-pale)}
+p{margin:0}
+:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sur{display:inline-flex;align-items:center;gap:12px;font-family:var(--corps);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or-clair)}
+.sur::before{content:"";width:26px;height:1px;background:var(--or-clair)}
+.filet{height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent,var(--filet-fort) 25%,var(--filet-fort) 75%,transparent)}
+
+/* ---------- En-tête en pilule flottante ---------- */
+.entete{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-top:12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.entete nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:6px 7px 6px 14px;border-radius:var(--r-pilule);background:rgba(3,14,56,.78);border:1px solid var(--filet);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.marque{display:flex;align-items:center;text-decoration:none;flex:none}
+.marque img{height:54px;width:auto;margin-block:-4px}
+.liens{display:flex;gap:2px;margin-left:auto}
+.liens a{text-decoration:none;font-size:.92rem;color:var(--texte-doux);padding:8px 11px;border-radius:var(--r-pilule);transition:color .2s}
+.liens a:hover{color:var(--or-pale)}
+.bouton{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:var(--r-pilule);padding:12px 22px;border:0;cursor:pointer;font-family:var(--corps);transition:transform .2s,box-shadow .2s,background .2s}
+.bouton.creme{background:var(--creme);color:var(--encre)}
+.bouton.creme:hover{background:#fff}
+.bouton.or{background:linear-gradient(180deg,#E6CC96,var(--or) 90%);color:#1a1408;box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 0 1px rgba(255,236,190,.35) inset}
+.bouton.or:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,236,190,.5) inset}
+.bouton.trait{background:transparent;color:var(--texte);box-shadow:inset 0 0 0 1px var(--filet-fort)}
+.bouton.trait:hover{box-shadow:inset 0 0 0 1px var(--or-clair);color:var(--or-pale)}
+.entete .bouton{padding:10px 18px;flex:none}
+@media (max-width:1000px){.liens{display:none}.entete .bouton{margin-left:auto}}
+@media (max-width:400px){.marque img{height:44px}.entete .bouton{padding:9px 14px;font-size:.88rem}}
+
+/* ---------- Ouverture ---------- */
+.ouverture{position:relative;overflow:hidden;padding-block:56px 40px;margin-top:-70px;padding-top:110px}
+.ouverture .halo{position:absolute;left:50%;top:-140px;width:1100px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(214,186,130,.17),rgba(40,100,255,.14) 50%,transparent 76%);pointer-events:none}
+.ouverture .halo-bas{position:absolute;inset:auto 0 0;height:380px;background:radial-gradient(60% 100% at 50% 100%,rgba(40,100,255,.42),transparent 72%);pointer-events:none}
+.centre{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.surtitre{display:inline-flex;align-items:center;gap:14px;font-size:.76rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or-clair)}
+.surtitre::before,.surtitre::after{content:"";width:34px;height:1px;background:var(--or-clair);opacity:.7}
+.ouverture h1{margin-top:20px;font-size:clamp(2.7rem,6.4vw,5.3rem);max-width:13ch;font-weight:600;line-height:1}
+.chapo{margin-top:20px;max-width:62ch;color:var(--texte-doux);font-size:1.1rem}
+
+/* Carte de saisie : panneau bleu nuit à filet d'or */
+.atelier{margin-top:36px;width:100%;max-width:820px;border-radius:22px;border:1px solid var(--filet-fort);background:linear-gradient(180deg,#0A2470,#051552);box-shadow:var(--o-carte);text-align:left;padding:24px 24px 20px}
+.atelier label{display:block;font-family:var(--titre);font-weight:600;font-size:1.4rem;line-height:1.2;margin-bottom:12px}
+.atelier textarea{width:100%;resize:vertical;min-height:64px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--texte);font:inherit;padding:12px 14px;line-height:1.5}
+.atelier textarea::placeholder{color:#8FA0CC}
+.atelier textarea:focus{outline:none;border-color:var(--or-clair);box-shadow:0 0 0 3px rgba(214,186,130,.14)}
+.bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;margin-top:12px}
+.exemples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.86rem;color:var(--texte-doux);min-width:0;width:100%}
+.puce{border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--texte);border-radius:var(--r-pilule);padding:6px 13px;font:inherit;font-size:.84rem;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.puce:hover{border-color:var(--or-clair)}
+.puce[aria-pressed="true"]{background:var(--creme);border-color:var(--creme);color:var(--encre)}
+.plan{margin-top:18px;padding-top:16px;border-top:1px solid var(--filet)}
+.plan h2{font-family:var(--corps);font-size:.95rem;font-weight:600;letter-spacing:0;line-height:1.4;color:var(--or-pale)}
+.plan ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.plan li{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;font-size:.88rem;line-height:1.45;color:var(--texte);min-width:0}
+.plan li b{display:block;font-family:var(--titre);font-weight:600;color:var(--or-clair);font-size:1.12rem;margin-bottom:4px}
+.plan .note{margin-top:12px;font-size:.8rem;color:var(--texte-doux);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.plan .note a{color:var(--or-pale)}
+@media (max-width:760px){.plan ol{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.plan ol{grid-template-columns:1fr}.bas .bouton{width:100%;justify-content:center}.atelier{padding:20px 18px 18px}}
+
+/* Éventail de cartes bleu nuit (et une crème au centre) ; les objets d'or dépassent du haut */
+.eventail{position:relative;display:flex;justify-content:center;gap:14px;margin-top:84px;padding-bottom:30px}
+.figurine{position:relative;flex:none;width:162px;height:196px;border-radius:22px;text-decoration:none;color:#fff;transform:translateY(var(--dy,0)) rotate(var(--rot,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:var(--o-carte);isolation:isolate}
+.figurine::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fond);z-index:-2}
+.figurine::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 38%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);z-index:-1;pointer-events:none}
+.figurine img{position:absolute;left:50%;bottom:54px;width:var(--larg,100%);transform:translateX(-50%);filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.figurine span{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--titre);font-weight:600;font-size:1.08rem;line-height:1.1;padding:0 8px}
+.figurine.claire{color:var(--encre)}
+.figurine:hover,.figurine:focus-visible{transform:translateY(calc(var(--dy,0px) - 12px)) rotate(0deg);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.figurine:hover img{transform:translateX(-50%) translateY(-8px) scale(1.04)}
+@media (max-width:1260px){.eventail{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:64px max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));margin-top:8px;scrollbar-width:none}
+  .eventail::-webkit-scrollbar{display:none}
+  .figurine{--rot:0deg !important;--dy:0px !important;scroll-snap-align:center}}
+
+/* ---------- Exemples concrets (vitrine à loupe) ---------- */
+.vitrine{position:relative;padding-block:96px;background:radial-gradient(55% 80% at 85% 40%,rgba(40,100,255,.31),transparent 70%)}
+.grille2{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.grille2>*{min-width:0}
+.vitrine h2{margin-top:16px;font-size:clamp(2.1rem,3.8vw,3.2rem)}
+.vitrine .gauche p{margin-top:16px;color:var(--texte-doux);max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.onglets-titre{margin-top:36px;font-size:.9rem;color:var(--texte-doux)}
+.onglets{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.onglet{position:relative;width:118px;height:118px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:radial-gradient(80% 80% at 50% 30%,#1A4FE0,#041452);cursor:pointer;padding:0;color:var(--texte);font:inherit;overflow:hidden;transition:border-color .2s,transform .2s}
+.onglet img{position:absolute;left:50%;top:14px;width:64%;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.onglet span{position:absolute;inset:auto 0 0;padding:8px 6px 9px;font-size:.78rem;font-weight:600;background:linear-gradient(transparent,rgba(2,10,46,.9))}
+.onglet[aria-selected="true"]{border-color:var(--or-clair);box-shadow:0 0 0 1px var(--or-clair)}
+.onglet:hover{transform:translateY(-2px)}
+.scene{position:relative;padding:8px 8px 44px}
+.ecran{position:relative;border-radius:18px;background:#F7F4EE;color:var(--encre);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(214,186,130,.3);overflow:hidden;min-height:360px}
+.ecran .barre{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#E9E3D6;border-bottom:1px solid #DDD5C5}
+.ecran .barre i{width:10px;height:10px;border-radius:50%;background:#C9BFAA}
+.ecran .barre i:first-child{background:var(--rouge)}
+.ecran .barre i:nth-child(2){background:var(--or)}
+.ecran .barre em{margin-left:10px;font-style:normal;font-size:.78rem;color:#6B7590;background:#F7F4EE;border-radius:8px;padding:3px 10px;flex:1;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panneau{padding:18px;font-size:.86rem}
+.panneau[hidden]{display:none!important}
+.crm{display:grid;grid-template-columns:130px 1fr;gap:16px}
+.crm .menu{display:flex;flex-direction:column;gap:4px;font-size:.82rem}
+.crm .menu span{padding:7px 10px;border-radius:9px;color:#4A5874}
+.crm .menu span.actif{background:var(--encre);color:var(--creme)}
+.panneau h3{font-family:var(--corps);font-size:1rem;font-weight:600;letter-spacing:0;margin-bottom:10px}
+.ligne-ex{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:var(--o-creme);margin-bottom:8px}
+.ligne-ex small{display:block;color:#6B7590;font-size:.76rem}
+.etiquette{flex:none;font-size:.74rem;font-weight:600;border-radius:var(--r-pilule);padding:4px 10px;background:#F1E6CF;color:#7A5D2E}
+.etiquette.ok{background:#E2EFE7;color:#2F6B4D}
+.etiquette.encours{background:#E4EAF6;color:#2C4A86}
+.etiquette.manque{background:#F6E1E2;color:#8E2A31}
+.progression{height:8px;border-radius:99px;background:#E6DFD1;overflow:hidden;margin:6px 0 14px}
+.progression i{display:block;height:100%;width:73%;background:var(--encre);border-radius:inherit}
+.mini-site{border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--o-creme)}
+.mini-site .nav{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:600;font-size:.82rem;border-bottom:1px solid #EEE8DD}
+.mini-site .nav span{display:flex;gap:12px;font-weight:500;color:#6B7590}
+.mini-site .image{height:120px;background:linear-gradient(135deg,#1F5BFF,#0A2C80 55%,#B8975A);position:relative}
+.mini-site .image::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 75% 40%,rgba(236,213,162,.45),transparent 70%)}
+.mini-site .corps{padding:14px}
+.mini-site .corps b{display:block;font-family:var(--titre);font-size:1.35rem;margin-bottom:6px}
+.mini-site .reserver{display:inline-block;margin-top:10px;background:var(--encre);color:var(--creme);border-radius:99px;padding:6px 14px;font-size:.78rem;font-weight:600}
+.lentille{position:absolute;right:-6px;bottom:0;width:190px;height:190px;border-radius:50%;background:#FBF8F2;border:5px solid var(--or-clair);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 24px 60px rgba(0,0,0,.5);display:grid;place-items:center;text-align:center;padding:22px;color:var(--encre)}
+.lentille b{display:block;font-family:var(--titre);font-size:1.3rem;line-height:1.1}
+.lentille .etiquette{font-size:.9rem;padding:6px 12px;margin-top:8px}
+.mention{position:absolute;left:12px;bottom:10px;font-size:.78rem;color:var(--texte-doux)}
+@media (max-width:900px){.grille2{grid-template-columns:1fr;gap:36px}.crm{grid-template-columns:1fr}.crm .menu{flex-direction:row;flex-wrap:wrap}.lentille{width:150px;height:150px;padding:16px;right:0}.lentille b{font-size:1.05rem}}
+
+/* ---------- Services : cartes empilées ---------- */
+.pile{padding-block:40px 80px}
+.pile .tete{display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:end;margin-bottom:40px}
+.pile .tete h2{display:flex;flex-direction:column;gap:2px}
+.pile .tete h2 .grand{font-size:clamp(3rem,7vw,5.6rem);line-height:.95;color:var(--or-pale)}
+.pile .tete h2 .petit{font-size:clamp(1.7rem,3.2vw,2.6rem);font-style:italic;font-weight:500}
+.pile .tete p{color:var(--texte-doux);max-width:44ch;justify-self:end}
+.carte-pile{position:sticky;top:calc(92px + var(--i) * 16px);display:grid;grid-template-columns:1fr 1fr;min-height:420px;margin-bottom:34px;border-radius:var(--r-grand);border:1px solid var(--filet);background:linear-gradient(180deg,#09236E,#041550);box-shadow:0 -10px 40px rgba(0,0,0,.35),var(--o-carte);overflow:hidden}
+.carte-pile:last-child{margin-bottom:0}
+.carte-pile .texte{padding:40px 40px 36px;display:flex;flex-direction:column;min-width:0}
+.badge{display:inline-flex;align-items:baseline;gap:12px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--or-clair)}
+.badge i{font-style:normal;font-family:var(--titre);font-weight:600;font-size:1.35rem;letter-spacing:0;color:var(--or-pale)}
+.carte-pile h3{margin-top:14px;font-size:clamp(1.9rem,3vw,2.5rem)}
+.carte-pile p{margin-top:14px;color:var(--texte-doux);max-width:50ch}
+.liste{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.liste li{display:flex;align-items:baseline;gap:12px;font-size:.95rem}
+.liste li::before{content:"";flex:none;width:14px;height:1px;background:var(--or-clair);transform:translateY(-4px)}
+.carte-pile .texte .bouton{margin-top:auto;align-self:flex-start}
+.carte-pile .texte .liste+.bouton{margin-top:28px}
+.visuel{position:relative;display:grid;place-items:center;background:var(--fond);min-height:300px;overflow:hidden}
+.visuel::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 45% at 50% 55%,rgba(214,186,130,.2),transparent 70%)}
+.visuel img{position:relative;z-index:1;width:min(66%,360px);max-height:310px;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:flotte 7s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1.2deg)}}
+@media (max-width:900px){.pile .tete{grid-template-columns:1fr}.pile .tete p{justify-self:start}.carte-pile{position:relative;top:auto;grid-template-columns:1fr;min-height:0}.carte-pile .visuel{order:-1;min-height:230px}.carte-pile .texte{padding:28px 22px}}
+
+/* ---------- Image de marque ---------- */
+.marque-section{position:relative;padding-block:70px 90px;overflow:hidden}
+.marque-section .tete{position:relative;text-align:center;max-width:760px;margin:0 auto 46px}
+.marque-section h2{margin-top:16px;font-size:clamp(2.2rem,4.4vw,3.5rem)}
+.marque-section .tete p{margin-top:14px;color:var(--texte-doux)}
+.trio{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tuile{border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--filet);background:linear-gradient(180deg,#09236E,#041550);box-shadow:var(--o-carte);transition:transform .3s;min-width:0}
+.tuile:hover{transform:translateY(-4px)}
+.tuile .scene-objet{position:relative;height:230px;display:grid;place-items:center;background:var(--fond);overflow:hidden}
+.tuile .scene-objet::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 55% at 50% 55%,rgba(214,186,130,.2),transparent 70%)}
+.tuile .scene-objet img{position:relative;z-index:1;width:auto;max-width:62%;max-height:190px;filter:drop-shadow(0 22px 28px rgba(0,0,0,.5));animation:flotte 8s ease-in-out infinite}
+.tuile .corps{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.tuile h3{font-size:1.75rem;margin-top:12px}
+.tuile p{margin-top:10px;color:var(--texte-doux);font-size:.95rem}
+.tuile .liste{margin-top:16px}
+@media (max-width:900px){.trio{grid-template-columns:1fr}}
+
+/* ---------- Respiration crème : démarche et avantages ---------- */
+.respiration{padding-block:30px 90px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.cadre-creme{position:relative;max-width:1240px;margin:0 auto;border-radius:36px;background:linear-gradient(180deg,#FBF9F4,#F2EEE5);color:var(--encre);padding:72px max(16px,4vw) 64px;box-shadow:0 40px 100px rgba(0,0,0,.45)}
+.cadre-creme .sur{color:#8C6F3B}
+.cadre-creme .sur::before{background:#B8975A}
+.cadre-creme h2{margin-top:14px;font-size:clamp(2.1rem,4vw,3.3rem);text-align:center}
+.cadre-creme .intro{margin:14px auto 0;max-width:58ch;text-align:center;color:var(--ardoise)}
+.tete-centre{text-align:center}
+.etapes{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.etapes::before{content:"";position:absolute;left:8%;right:8%;top:107px;height:1px;background:#B8975A}
+.etape{position:relative;background:#fff;border-radius:20px;box-shadow:var(--o-creme);padding:12px 12px 20px;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;min-width:0}
+.etape:hover{box-shadow:var(--o-creme-3);transform:translateY(-3px)}
+.etape .num{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ardoise);background:var(--creme);border-radius:var(--r-pilule);padding:5px 12px 5px 6px}
+.etape .num b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--encre);color:var(--or-pale);font-family:var(--titre);font-size:.85rem;letter-spacing:0}
+.etape .image{position:relative;margin-top:12px;border-radius:14px;height:170px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 40%,#1F5BFF,#03114D)}
+.etape .image img{width:62%;max-height:140px;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(0,0,0,.4))}
+.etape h3{margin-top:16px;font-size:1.6rem;padding-inline:6px}
+.etape p{margin-top:6px;font-size:.92rem;color:var(--ardoise);padding-inline:6px}
+.avantages{margin-top:64px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start;padding-top:48px;border-top:1px solid var(--trait-clair)}
+.avantages h2{text-align:left;margin-top:12px}
+.avantages .intro{text-align:left;margin:12px 0 0}
+.avantages ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.avantages li{position:relative;background:#fff;border-radius:var(--r-carte);box-shadow:var(--o-creme);padding:16px 18px 16px 22px;min-width:0;overflow:hidden}
+.avantages li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:#B8975A}
+.avantages li b{display:block;font-size:.98rem;font-weight:600}
+.avantages li span{display:block;margin-top:2px;font-size:.9rem;color:var(--ardoise)}
+.avantages li:last-child{grid-column:1/-1}
+@media (max-width:980px){.etapes{grid-template-columns:1fr 1fr}.etapes::before{display:none}.avantages{grid-template-columns:1fr}}
+@media (max-width:520px){.etapes,.avantages ul{grid-template-columns:1fr}.cadre-creme{border-radius:26px;padding-top:52px}}
+
+/* ---------- À propos ---------- */
+.apropos{padding-block:70px 90px}
+.apropos .grille2{grid-template-columns:.8fr 1.2fr}
+.arche{position:relative;width:100%;max-width:360px;margin-inline:auto;aspect-ratio:3/4;border-radius:180px 180px 22px 22px;overflow:hidden;background:#d9d9d9;border:1px solid var(--filet-fort);box-shadow:0 0 0 8px rgba(214,186,130,.06),0 40px 80px rgba(0,0,0,.5)}
+.arche img{position:absolute;left:50%;top:3%;width:132%;height:auto;max-width:none;transform:translateX(-50%)}
+figure{margin:0}
+figcaption{text-align:center;margin-top:16px;color:var(--texte-doux);font-size:.92rem}
+figcaption b{display:block;font-family:var(--titre);color:var(--texte);font-size:1.4rem;font-weight:600}
+.apropos h2{margin-top:14px;font-size:clamp(2.1rem,3.6vw,3rem)}
+.apropos .texte p{margin-top:16px;color:var(--texte-doux);max-width:60ch}
+.devise{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--filet)}
+.devise strong{font-family:var(--titre);font-weight:600;font-size:1.25rem;letter-spacing:.2em;color:var(--or-clair)}
+.devise span{font-family:var(--titre);font-style:italic;font-size:1.2rem;color:var(--texte-doux)}
+
+/* ---------- Questions ---------- */
+.questions{padding-block:20px 90px}
+.questions .grille2{grid-template-columns:.8fr 1.2fr;align-items:start}
+.questions h2{margin-top:14px;font-size:clamp(2.1rem,3.6vw,3rem)}
+.questions .gauche p{margin-top:14px;color:var(--texte-doux)}
+.faq{display:flex;flex-direction:column;border-top:1px solid var(--filet)}
+.faq details{border-bottom:1px solid var(--filet)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 54px 20px 4px;font-family:var(--titre);font-weight:600;font-size:1.35rem;line-height:1.2;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--filet-fort);color:var(--or-pale);font-family:var(--corps);font-size:1.05rem;line-height:1}
+.faq details[open] summary::after{content:"–";background:var(--or-clair);border-color:var(--or-clair);color:#1a1408}
+.faq details p{padding:0 54px 20px 4px;color:var(--texte-doux)}
+@media (max-width:900px){.apropos .grille2,.questions .grille2{grid-template-columns:1fr}.arche{max-width:300px}}
+
+/* ---------- Contact avec la clé ---------- */
+.contact{position:relative;overflow:hidden;padding-block:90px 100px;background:radial-gradient(55% 80% at 75% 50%,rgba(214,186,130,.16),transparent 70%),radial-gradient(50% 70% at 70% 60%,rgba(40,100,255,.25),transparent 72%)}
+.contact .grille2{grid-template-columns:1fr 1fr}
+.contact h2{margin-top:14px;font-size:clamp(2.4rem,4.6vw,3.8rem)}
+.contact .gauche>p{margin-top:16px;color:var(--texte-doux);max-width:46ch}
+.fiche{margin-top:28px;display:flex;flex-direction:column;max-width:460px;border-top:1px solid var(--filet)}
+.fiche .ligne{display:flex;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px solid var(--filet);min-width:0}
+.fiche svg{width:20px;height:20px;flex:none;color:var(--or-clair)}
+.fiche a{text-decoration:none;font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.copier{margin-left:auto;border:1px solid var(--filet-fort);background:transparent;color:var(--or-pale);border-radius:var(--r-pilule);padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.acompleter{color:var(--or-pale);font-style:italic;opacity:.85}
+.cle{position:relative;display:grid;place-items:center}
+.cle img{position:relative;width:min(100%,560px);filter:drop-shadow(0 40px 50px rgba(0,0,0,.55));animation:flotte 8s ease-in-out infinite}
+.cle::before{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(236,213,162,.2),rgba(40,100,255,.14) 60%,transparent 72%)}
+@media (max-width:900px){.contact .grille2{grid-template-columns:1fr}.cle{order:-1}.cle img{width:min(86%,420px)}}
+
+/* ---------- Pied ---------- */
+.pied{position:relative;padding-block:46px calc(110px + env(safe-area-inset-bottom,0px));color:var(--texte-doux);font-size:.88rem}
+.pied .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center}
+.pied .logo-pied img{height:150px;width:auto}
+.pied details summary{cursor:pointer;color:var(--or-clair)}
+.pied details p{margin-top:8px;max-width:48ch}
+@media (max-width:760px){.pied .wrap{grid-template-columns:1fr;justify-items:start}.pied .logo-pied img{height:120px}}
+
+/* ---------- Bouton flottant ---------- */
+.flottant{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:inline-flex;align-items:center;gap:16px;padding:9px 9px 9px 24px;border-radius:var(--r-pilule);background:rgba(3,14,56,.9);border:1px solid var(--filet-fort);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.5);text-decoration:none;font-weight:600;white-space:nowrap;transition:opacity .3s,transform .3s}
+.flottant .rond{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#E6CC96,var(--or));color:#1a1408;font-size:1.2rem}
+.flottant.cache{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(20px)}
+
+@media (max-width:520px){.onglets{gap:8px}.onglet{width:calc((100% - 16px)/3);height:auto;aspect-ratio:1}.onglet span{font-size:.72rem}.lentille{width:124px;height:124px;padding:12px;border-width:4px;bottom:6px}.lentille b{font-size:.95rem}.lentille .etiquette{font-size:.72rem;padding:4px 8px}.surtitre{display:block;text-align:center;text-wrap:balance;font-size:.68rem;letter-spacing:.12em;line-height:1.7}.surtitre::before,.surtitre::after{display:none}.surtitre .lieu{display:none}.atelier textarea{min-height:102px}.faq summary{font-size:1.2rem}}
+/* ---------- Varendel digital : couche finale (28.11) ----------
+   « Le style oui, mais là c'est trop multicolore ; mélange noir et bleu dans les tons » :
+   tout se joue entre le noir et les bleus (nuit, marine, cobalt, électrique, ciel, glace) ; l'or ne reste que dans le logo ; objets 3D en chrome bleu glacé et noir laqué. */
+/* grain très fin par-dessus tout, pour unifier comme une photo */
+.filtre{position:fixed;inset:0;z-index:55;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* typographie : grotesque gras et serré, accent en serif italique */
+h1,h2,h3{font-family:var(--titre);font-weight:700;letter-spacing:-.022em;word-spacing:.05em;line-height:1.04}
+em.or,.cadre-creme h2 em{font-family:var(--accent);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ciel-clair)}
+.cadre-creme h2 em{color:var(--cobalt)}
+
+/* en-tête */
+.entete nav{background:rgba(3,5,14,.62);border-color:rgba(255,255,255,.13);padding-block:8px}
+.liens a:hover{color:#fff}
+
+/* boutons : bleu électrique, texte blanc */
+.bouton.creme{background:#fff;color:var(--encre)}
+.bouton.or{background:linear-gradient(135deg,#3B82FF,#1D4ED8);color:#fff;box-shadow:0 10px 30px rgba(46,91,255,.45),inset 0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden;isolation:isolate}
+.bouton.or:hover{box-shadow:0 14px 38px rgba(46,91,255,.6),inset 0 1px 0 rgba(255,255,255,.45)}
+.bouton.or::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
+.bouton.or:hover::after{left:130%}
+.bouton.trait{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.bouton.trait:hover{box-shadow:inset 0 0 0 1px #fff;color:#fff}
+
+/* intertitres et filets */
+.sur{color:var(--ciel);letter-spacing:.14em}
+.sur::before{width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ciel),var(--cobalt))}
+.filet{height:2px;background:linear-gradient(90deg,transparent,rgba(46,91,255,.75) 25%,rgba(54,194,255,.75) 55%,rgba(46,91,255,.5) 80%,transparent)}
+
+/* ouverture : nappes de bleu sur le noir, en mouvement lent ; objets d'or qui flottent */
+.ouverture{padding-top:116px}
+.ouverture .halo{left:-5%;right:-5%;top:-140px;width:auto;height:1040px;transform:none;background:
+  radial-gradient(30% 36% at 20% 28%,rgba(46,91,255,.85),transparent 70%),
+  radial-gradient(26% 32% at 80% 24%,rgba(54,194,255,.45),transparent 70%),
+  radial-gradient(30% 34% at 52% 50%,rgba(20,45,140,.7),transparent 70%),
+  radial-gradient(22% 28% at 88% 60%,rgba(46,91,255,.5),transparent 70%),
+  radial-gradient(24% 30% at 10% 64%,rgba(54,194,255,.35),transparent 70%);
+  filter:blur(34px);animation:aurore 16s ease-in-out infinite alternate}
+@keyframes aurore{to{transform:translate3d(0,28px,0) scale(1.06)}}
+.ouverture .halo-bas{background:radial-gradient(60% 100% at 50% 100%,rgba(46,91,255,.4),transparent 72%)}
+.centre{z-index:1}
+/* logo complet : posé sur un halo de lumière blanche et cobalt, sans guillochis */
+.logo-complet{position:relative;margin-bottom:22px;isolation:isolate}
+.logo-complet::before{content:"";position:absolute;left:50%;top:45%;width:720px;height:720px;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),rgba(46,91,255,.4) 45%,transparent 72%)}
+.logo-complet img{position:relative;width:auto;height:360px;filter:drop-shadow(0 18px 30px rgba(0,0,20,.6))}
+.surtitre{gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;letter-spacing:.1em;font-size:.72rem}
+.surtitre::before{width:8px;height:8px;border-radius:50%;background:var(--ciel);box-shadow:0 0 12px rgba(54,194,255,.9);opacity:1}
+.surtitre::after{display:none}
+.ouverture h1{margin-top:26px;font-size:clamp(2.9rem,7.6vw,6.6rem);max-width:12ch;line-height:.96;letter-spacing:-.04em;word-spacing:.07em;text-shadow:0 4px 40px rgba(0,0,20,.4)}
+.ouverture h1 em.or{letter-spacing:-.02em;padding-right:.06em;background:linear-gradient(90deg,#DDF1FF,#6FD0FF 45%,#2E7BFF);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.chapo{color:#C9D3EC}
+.flotte{position:absolute;z-index:0;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(0,0,20,.55));animation:derive 9s ease-in-out infinite}
+.flotte-g{left:calc(50% - 660px);top:590px;width:260px;--r:-18deg}
+.flotte-d{right:calc(50% - 640px);top:680px;width:200px;--r:12deg;animation-delay:-4s}
+@keyframes derive{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-16px) rotate(calc(var(--r) + 3deg))}}
+@media (max-width:1240px){.flotte{display:none}}
+
+/* carte « Décrivez une tâche » en verre fumé */
+.atelier{position:relative;background:rgba(6,12,38,.55);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 30px 80px rgba(0,0,20,.55),inset 0 1px 0 rgba(255,255,255,.2)}
+.atelier label{letter-spacing:-.025em;font-size:1.35rem}
+.atelier textarea{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+.atelier textarea::placeholder{color:#A9B6D8}
+.puce{border-color:rgba(255,255,255,.2)}
+.puce[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--encre)}
+.plan li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.plan li b{font-family:var(--accent);font-style:italic;font-weight:400;font-size:1.25rem;color:var(--ciel-clair)}
+.plan h2{color:#fff}
+.plan .note a{color:var(--ciel-clair)}
+
+/* éventail : tons de noir et de bleu */
+.figurine{box-shadow:0 24px 50px rgba(0,0,20,.5)}
+.figurine::after{background:linear-gradient(160deg,rgba(255,255,255,.26),transparent 42%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.45)}
+.figurine span{font-family:var(--titre);font-weight:600;letter-spacing:-.02em;font-size:1rem}
+.figurine:hover,.figurine:focus-visible{box-shadow:0 34px 70px rgba(0,0,20,.6)}
+
+/* exemples */
+.vitrine{background:radial-gradient(42% 52% at 82% 46%,rgba(46,91,255,.45),transparent 70%),radial-gradient(28% 30% at 92% 70%,rgba(54,194,255,.2),transparent 70%)}
+.onglet{background:linear-gradient(145deg,#4FD0FF,#1F6BFF);border-color:rgba(255,255,255,.2)}
+.onglet:nth-child(2){background:linear-gradient(145deg,#3A6BFF,#1238C9)}
+.onglet:nth-child(3){background:linear-gradient(145deg,#1A2A66,#05070F)}
+.onglet span{background:linear-gradient(transparent,rgba(2,4,12,.75))}
+.onglet[aria-selected="true"]{border-color:#fff;box-shadow:0 0 0 2px #fff,0 12px 30px rgba(0,0,20,.45)}
+.ecran{background:#fff;box-shadow:0 40px 90px rgba(0,0,20,.6),0 0 0 1px rgba(255,255,255,.25)}
+.ecran .barre{background:#EEF1FA;border-bottom-color:#E1E6F3}
+.ecran .barre i{background:#C8CFE3}
+.ecran .barre i:first-child{background:#0B1433}
+.ecran .barre i:nth-child(2){background:#2E5BFF}
+.ecran .barre em{background:#fff}
+.crm .menu span.actif{background:linear-gradient(135deg,#2E5BFF,#0B1A5C);color:#fff}
+.ligne-ex{background:#F7F8FD}
+.progression{background:#E4E8F5}
+.progression i{background:linear-gradient(90deg,var(--cobalt),var(--ciel))}
+.mini-site .image{background:linear-gradient(135deg,#36C2FF,#2E5BFF 50%,#05070F)}
+.mini-site .image::after{background:radial-gradient(40% 60% at 75% 40%,rgba(221,241,255,.5),transparent 70%)}
+.mini-site .reserver{background:linear-gradient(135deg,#2E5BFF,#0B1A5C);color:#fff}
+.lentille{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#6FD0FF,#2E5BFF,#0B1A5C) border-box}
+
+/* services */
+.pile .tete h2 .grand{color:#fff;letter-spacing:-.045em;word-spacing:.06em}
+.pile .tete h2 .petit{font-family:var(--accent);font-weight:400;letter-spacing:-.01em;color:var(--ciel-clair)}
+.carte-pile{background:linear-gradient(180deg,#0B1433,#04060F);border-color:rgba(255,255,255,.12)}
+.carte-pile h3{letter-spacing:-.028em}
+.badge{color:var(--ciel)}
+.badge i{font-family:var(--accent);font-style:italic;font-weight:400;font-size:1.7rem;letter-spacing:0;color:var(--ciel-clair)}
+.liste li::before{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ciel),var(--cobalt))}
+.carte-pile::after,.atelier::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 22%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+/* studio : projecteur blanc, socle lumineux, reflet au sol */
+.visuel::before,.tuile .scene-objet::before{background:radial-gradient(45% 45% at 50% 55%,rgba(255,255,255,.24),transparent 70%)}
+.visuel::after,.tuile .scene-objet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(30% 62% at 50% -12%,rgba(255,255,255,.3),transparent 72%),radial-gradient(32% 7% at 50% 89%,rgba(255,255,255,.4),transparent 72%)}
+.tuile .scene-objet::after{background:radial-gradient(34% 70% at 50% -14%,rgba(255,255,255,.3),transparent 72%),radial-gradient(34% 8% at 50% 93%,rgba(255,255,255,.4),transparent 72%)}
+.visuel img,.tuile .scene-objet img,.cle img{filter:drop-shadow(0 30px 36px rgba(0,0,20,.5));-webkit-box-reflect:below 4px linear-gradient(transparent 74%,rgba(255,255,255,.18))}
+
+/* image de marque : bloc noir et bleu, tuiles blanches */
+.marque-section{width:min(1240px,calc(100% - 24px));margin:30px auto 90px;border-radius:36px;padding-inline:max(0px,2vw);background:
+  radial-gradient(55% 70% at 0% 0%,rgba(54,194,255,.75),transparent 62%),
+  radial-gradient(60% 80% at 100% 100%,rgba(2,4,12,.95),transparent 64%),
+  radial-gradient(40% 55% at 100% 0%,rgba(31,107,255,.8),transparent 62%),
+  linear-gradient(135deg,#2E5BFF,#0B1A5C 62%,#05070F);box-shadow:0 40px 100px rgba(0,0,20,.55)}
+.marque-section .sur{color:#fff}
+.marque-section .sur::before{background:#fff}
+.marque-section h2 em.or{color:#DDF1FF}
+.marque-section .tete p{color:rgba(255,255,255,.9)}
+.tuile{background:#fff;color:var(--encre);border:0;box-shadow:0 24px 60px rgba(0,0,30,.4)}
+.tuile p{color:var(--ardoise)}
+.tuile h3{color:var(--encre)}
+.tuile .badge{color:var(--cobalt)}
+.tuile .badge i{color:#1F6BFF}
+.tuile .liste li{color:var(--encre)}
+
+/* démarche et avantages : blanc lumineux, images en tons de bleu */
+.cadre-creme{background:linear-gradient(180deg,#FFFFFF,#EEF2FB)}
+.cadre-creme .sur{color:var(--cobalt)}
+.cadre-creme .sur::before{background:linear-gradient(90deg,var(--cobalt),#0B1A5C)}
+.etapes::before{height:2px;background:linear-gradient(90deg,#0B1A5C,var(--cobalt),var(--ciel))}
+.etape .num b{background:linear-gradient(135deg,var(--cobalt),#0B1A5C);color:#fff;font-family:var(--corps);font-weight:700;font-size:.8rem}
+.etape:nth-child(1) .image{background:linear-gradient(145deg,#4FD0FF,#1F6BFF)}
+.etape:nth-child(2) .image{background:linear-gradient(145deg,#3A6BFF,#1238C9)}
+.etape:nth-child(3) .image{background:linear-gradient(145deg,#1A2A66,#05070F)}
+.etape:nth-child(4) .image{background:linear-gradient(145deg,#2E5BFF,#05070F)}
+.etape h3{letter-spacing:-.03em}
+.avantages li::before{width:3px;background:linear-gradient(180deg,var(--cobalt),var(--ciel))}
+
+/* à propos, questions, contact, pied */
+.arche{border:0;background:#E4E8F5;box-shadow:0 0 0 2px rgba(255,255,255,.2),0 0 0 12px rgba(46,91,255,.2),0 40px 80px rgba(0,0,20,.55)}
+.devise strong{font-family:var(--titre);font-weight:700;font-size:1.05rem;letter-spacing:.22em;color:#D6BA82}
+.devise span{font-family:var(--accent)}
+figcaption b{font-family:var(--titre);letter-spacing:-.02em}
+.faq summary{font-family:var(--titre);font-weight:600;letter-spacing:-.02em;font-size:1.2rem}
+.faq summary::after{border-color:rgba(255,255,255,.28);color:#fff}
+.faq details[open] summary::after{background:linear-gradient(135deg,#3B82FF,#1D4ED8);border-color:transparent;color:#fff}
+.contact{background:radial-gradient(38% 48% at 76% 48%,rgba(54,194,255,.24),transparent 70%),radial-gradient(38% 46% at 62% 60%,rgba(46,91,255,.5),transparent 70%),radial-gradient(26% 30% at 86% 32%,rgba(31,107,255,.3),transparent 70%)}
+.fiche svg{color:var(--ciel)}
+.copier{color:#fff;border-color:rgba(255,255,255,.3)}
+.cle::before{background:radial-gradient(closest-side,rgba(221,241,255,.28),rgba(46,91,255,.3) 60%,transparent 72%)}
+.pied details summary{color:var(--ciel)}
+.flottant{background:rgba(3,5,14,.8);border-color:rgba(255,255,255,.22)}
+.flottant .rond{background:linear-gradient(135deg,#3B82FF,#1D4ED8);color:#fff}
+
+@media (max-width:520px){
+  .ouverture{padding-top:104px}
+  .surtitre{display:inline-block;border-radius:18px;padding:8px 14px;max-width:92%}
+  .marque-section{border-radius:26px;width:calc(100% - 20px)}
+  .logo-complet img{height:260px}.logo-complet::before{width:480px;height:480px}
+}
+
+/* logo « IA · Développements » (04.12) : logo d'ouverture agrandi pour que la ligne se lise ; pied un peu plus grand */
+.pied .logo-pied img{height:190px}
+@media (max-width:760px){.pied .logo-pied img{height:150px}}
+
+/* ombres légères sous les titres (28.11 : « ajoute des ombres légères aux titres ») :
+   ombre sombre et diffuse sur le noir, ombre bleu nuit très douce sur les blocs blancs */
+h1,h2,h3{text-shadow:0 1px 2px rgba(0,0,12,.4),0 6px 22px rgba(0,0,24,.38)}
+.ouverture h1{text-shadow:0 2px 3px rgba(0,0,12,.4),0 10px 40px rgba(0,0,24,.5)}
+.ouverture h1 em.or{text-shadow:none;filter:drop-shadow(0 2px 2px rgba(0,0,12,.35)) drop-shadow(0 8px 20px rgba(0,0,24,.4))}
+.cadre-creme h2,.cadre-creme h3,.tuile h3,.ecran h3{text-shadow:0 1px 1px rgba(11,20,51,.12),0 4px 14px rgba(11,20,51,.14)}
+
+/* ---------- lumières (16.12) : fond outremer profond, nappes de bleu électrique plus vives, touches de lumière chaude, lueurs et paillettes de couleur (lumieres-effet.js) */
+:root{--abysse:#030A2C}
+body::after{display:none}
+body{background:
+  radial-gradient(130% 95% at 50% 42%,transparent 52%,rgba(2,6,38,.6) 100%) fixed,
+  radial-gradient(900px 700px at 6% -6%,rgba(90,140,255,.55),transparent 65%) fixed,
+  radial-gradient(760px 600px at 98% 8%,rgba(70,200,255,.32),transparent 65%) fixed,
+  radial-gradient(900px 700px at 100% 58%,rgba(60,100,255,.42),transparent 65%) fixed,
+  radial-gradient(900px 720px at 0% 82%,rgba(40,80,240,.45),transparent 65%) fixed,
+  radial-gradient(800px 600px at 60% 106%,rgba(90,210,255,.26),transparent 65%) fixed,
+  linear-gradient(180deg,#1634D2 0,#0F24A8 700px,#0B1A86 1700px,#08136A 3600px,#060F52 6000px,#050C44 100%) #050C44}
+.ouverture .halo{background:
+  radial-gradient(30% 36% at 20% 28%,rgba(36,78,255,.95),transparent 70%),
+  radial-gradient(26% 32% at 80% 24%,rgba(70,200,255,.55),transparent 70%),
+  radial-gradient(30% 34% at 52% 50%,rgba(26,58,230,.85),transparent 70%),
+  radial-gradient(22% 28% at 88% 60%,rgba(60,110,255,.65),transparent 70%),
+  radial-gradient(24% 30% at 10% 64%,rgba(90,220,255,.42),transparent 70%),
+  radial-gradient(16% 13% at 74% 78%,rgba(255,140,80,.22),transparent 70%),
+  radial-gradient(15% 12% at 24% 84%,rgba(255,90,170,.18),transparent 70%)}
+.ouverture .halo-bas{background:radial-gradient(60% 100% at 50% 100%,rgba(150,190,255,.42),rgba(46,91,255,.36) 42%,transparent 72%)}
+.lumieres-ciel{position:absolute;left:0;top:0;width:100%;height:1200px;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent);mask-image:linear-gradient(180deg,#000 68%,transparent)}
+.lumieres-page{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (max-width:760px){.lumieres-ciel{height:900px}}
+.ouverture h1 em.or{filter:drop-shadow(0 0 22px rgba(80,170,255,.6)) drop-shadow(0 2px 2px rgba(0,0,12,.35))}
+.bouton.or{box-shadow:0 10px 30px rgba(46,91,255,.5),0 0 34px rgba(80,150,255,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.atelier,.carte-pile,.tuile{box-shadow:var(--o-carte),0 0 0 1px rgba(130,175,255,.16),0 0 60px rgba(30,70,255,.22)}
+.filet{box-shadow:0 0 18px rgba(80,160,255,.55)}
+/* ---------- fin lumières */
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="filtre" aria-hidden="true"></div>
+<canvas class="lumieres-page" id="lumieres-page" aria-hidden="true"></canvas>
+<header class="entete">
+  <nav aria-label="Navigation principale">
+    <a class="marque" href="#haut" aria-label="Varendel IA, retour en haut"><img src="img/logo-horizontal.png" alt="Varendel IA" width="400" height="188"></a>
+    <div class="liens">
+      <a href="#services">Services</a>
+      <a href="#marque">Image de marque</a>
+      <a href="#exemples">Exemples</a>
+      <a href="#demarche">Démarche</a>
+      <a href="#apropos">À propos</a>
+      <a href="#questions">Questions</a>
+    </div>
+    <a class="bouton creme" href="#contact">Nous contacter</a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="ouverture">
+    <div class="halo" aria-hidden="true"></div><div class="halo-bas" aria-hidden="true"></div><canvas class="lumieres-ciel" id="lumieres-ciel" aria-hidden="true"></canvas>
+    <img class="flotte flotte-g" src="img/objets/cle.png" alt="" width="767" height="439" aria-hidden="true">
+    <img class="flotte flotte-d" src="img/objets/bulle.png" alt="" width="576" height="501" aria-hidden="true">
+    <div class="wrap centre">
+      <div class="logo-complet"><img src="img/logo-complet.png" alt="Logo de Varendel IA : griffon couronné sur l'écu, rameaux, devise Lux ex numeris et drapeau suisse" width="440" height="740"></div>
+      <span class="surtitre">Logiciels sur mesure · Automatisation · Image de marque<span class="lieu"> · Vaud</span></span>
+      <h1>Confiez-nous les clés de votre <em class="or">transformation</em>.</h1>
+      <p class="chapo">Varendel IA conçoit des logiciels sur mesure, des espaces clients et des automatisations grâce à l'intelligence artificielle, les relie à vos outils et donne à votre marque une image claire. Pour les entreprises, les commerces et les indépendants qui veulent gagner du temps.</p>
+
+      <form class="atelier" id="atelier" novalidate>
+        <label for="tache">Décrivez une tâche qui vous prend du temps</label>
+        <textarea id="tache" name="tache" rows="2" placeholder="Par exemple : chaque fin de mois, je relance à la main les factures impayées."></textarea>
+        <div class="bas">
+          <div class="exemples" id="exemples-puces">
+            <span>Exemples&#8239;:</span>
+            <button class="puce" type="button" data-ex="factures" aria-pressed="true">Relancer les factures</button>
+            <button class="puce" type="button" data-ex="documents" aria-pressed="false">Classer les documents</button>
+            <button class="puce" type="button" data-ex="offres" aria-pressed="false">Préparer les offres</button>
+            <button class="puce" type="button" data-ex="questions" aria-pressed="false">Répondre aux questions</button>
+          </div>
+          <button class="bouton or" type="submit" id="lancer">Voir comment l'automatiser <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="plan" id="plan" aria-live="polite">
+          <h2 id="plan-titre">Exemple&#8239;: relancer les factures impayées</h2>
+          <ol id="plan-etapes"></ol>
+          <div class="note"><span>Exemple indicatif. Chaque projet commence par un échange avec vous.</span><a href="#contact">Parlons-en</a></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="eventail" aria-label="Nos services en un coup d'œil">
+      <a class="figurine" href="#services" style="--fond:linear-gradient(160deg,#4FD0FF,#1F6BFF 72%);--rot:-9deg;--dy:44px;--larg:106%"><img src="img/objets/code.png" alt="" width="685" height="470"><span>Logiciels sur mesure</span></a>
+      <a class="figurine" href="#services" style="--fond:linear-gradient(160deg,#1A2A66,#05070F 80%);--rot:-6deg;--dy:22px;--larg:90%"><img src="img/objets/engrenage.png" alt="" width="596" height="578"><span>Automatisation</span></a>
+      <a class="figurine" href="#services" style="--fond:linear-gradient(160deg,#3A6BFF,#1238C9 75%);--rot:-3deg;--dy:6px;--larg:70%"><img src="img/objets/cadenas.png" alt="" width="532" height="732"><span>Espaces clients</span></a>
+      <a class="figurine claire" href="#services" style="--fond:linear-gradient(160deg,#FFFFFF,#DDEBFF 78%);--rot:0deg;--dy:0px;--larg:98%"><img src="img/objets/bulle.png" alt="" width="576" height="501"><span>Assistants IA</span></a>
+      <a class="figurine" href="#services" style="--fond:linear-gradient(160deg,#25365E,#05070F 82%);--rot:3deg;--dy:6px;--larg:104%"><img src="img/objets/integration.png" alt="" width="600" height="443"><span>Intégration</span></a>
+      <a class="figurine" href="#marque" style="--fond:linear-gradient(160deg,#2E5BFF,#0B1A5C 80%);--rot:6deg;--dy:22px;--larg:100%"><img src="img/objets/palette.png" alt="" width="642" height="570"><span>Branding</span></a>
+      <a class="figurine" href="#marque" style="--fond:linear-gradient(160deg,#4FD0FF,#1F6BFF 72%);--rot:9deg;--dy:44px;--larg:106%"><img src="img/objets/cible.png" alt="" width="701" height="540"><span>Marketing</span></a>
+    </div>
+  </section>
+
+  <hr class="filet">
+
+  <section class="vitrine" id="exemples" aria-labelledby="titre-exemples">
+    <div class="wrap grille2">
+      <div class="gauche">
+        <span class="sur">Ce que nous construisons</span>
+        <h2 id="titre-exemples">Des outils à votre image, pas des logiciels <em class="or">tout faits</em>.</h2>
+        <p>Chaque outil reprend vos mots, vos étapes et vos documents. Il fait le travail répétitif, vous gardez la décision.</p>
+        <div class="actions">
+          <a class="bouton creme" href="#services">Voir nos services</a>
+          <a class="bouton trait" href="#contact">Parlons de votre projet <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="onglets-titre" id="onglets-titre">Voir des exemples</p>
+        <div class="onglets" role="tablist" aria-labelledby="onglets-titre">
+          <button class="onglet" role="tab" id="t-crm" aria-controls="p-crm" aria-selected="true" type="button"><img src="img/objets/code.png" alt="" width="685" height="470"><span>CRM sur mesure</span></button>
+          <button class="onglet" role="tab" id="t-pieces" aria-controls="p-pieces" aria-selected="false" tabindex="-1" type="button"><img src="img/objets/cadenas.png" alt="" width="532" height="732" style="width:40%"><span>Espace client</span></button>
+          <button class="onglet" role="tab" id="t-site" aria-controls="p-site" aria-selected="false" tabindex="-1" type="button"><img src="img/objets/fenetre.png" alt="" width="661" height="563"><span>Site vitrine</span></button>
+        </div>
+      </div>
+
+      <div class="scene">
+        <div class="ecran">
+          <div class="barre"><i></i><i></i><i></i><em id="adresse">votre-entreprise › tâches du jour</em></div>
+          <div class="panneau crm" id="p-crm" role="tabpanel" aria-labelledby="t-crm">
+            <div class="menu"><span>Accueil</span><span>Clients</span><span>Contrats</span><span class="actif">Tâches</span><span>Documents</span></div>
+            <div>
+              <h3>Tâches du jour</h3>
+              <div class="ligne-ex"><div>Dossier 1042 · Renouvellement<small>Échéance dans 12 jours</small></div><span class="etiquette">À relancer</span></div>
+              <div class="ligne-ex"><div>Dossier 1043 · Nouvelle demande<small>Offre préparée, à relire</small></div><span class="etiquette encours">En cours</span></div>
+              <div class="ligne-ex"><div>Dossier 1044 · Signature<small>Document reçu et classé</small></div><span class="etiquette ok">Signé</span></div>
+              <div class="ligne-ex"><div>Dossier 1045 · Pièce manquante<small>Rappel préparé</small></div><span class="etiquette manque">Manque 1 pièce</span></div>
+            </div>
+          </div>
+          <div class="panneau" id="p-pieces" role="tabpanel" aria-labelledby="t-pieces" hidden>
+            <h3>Espace client · dossier annuel</h3>
+            <div style="display:flex;justify-content:space-between;font-size:.8rem;color:#6B7590"><span>8 pièces reçues sur 11</span><span>73 %</span></div>
+            <div class="progression"><i></i></div>
+            <div class="ligne-ex"><div>Certificat de salaire<small>Déposé par le client, classé automatiquement</small></div><span class="etiquette ok">Reçu</span></div>
+            <div class="ligne-ex"><div>Relevé de compte au 31 décembre<small>Déposé par le client, classé automatiquement</small></div><span class="etiquette ok">Reçu</span></div>
+            <div class="ligne-ex"><div>Attestation de 3<sup>e</sup> pilier<small>Rappel prêt à partir</small></div><span class="etiquette manque">Manquante</span></div>
+            <div class="ligne-ex"><div>Frais de garde des enfants<small>À confirmer avec le client</small></div><span class="etiquette encours">À vérifier</span></div>
+          </div>
+          <div class="panneau" id="p-site" role="tabpanel" aria-labelledby="t-site" hidden>
+            <div class="mini-site">
+              <div class="nav">Votre commerce<span>Prestations · Horaires · Contact</span></div>
+              <div class="image"></div>
+              <div class="corps"><b>Bienvenue chez vous</b>Une page claire, rapide et lisible sur téléphone, qui présente ce que vous faites et comment vous joindre.<br><span class="reserver">Prendre rendez-vous</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="lentille" aria-hidden="true" id="lentille"><div><b>Relance prête</b><span class="etiquette">À valider</span></div></div>
+        <span class="mention">Exemple illustratif, données fictives</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pile" id="services" aria-labelledby="titre-services">
+    <div class="wrap">
+      <div class="tete">
+        <h2 id="titre-services"><span class="grand">De l'idée</span><span class="petit">à la mise en service</span></h2>
+        <p>Automatisation et logiciels sur mesure d'abord&#8239;: des outils construits autour de votre façon de travailler, reliés à ce que vous utilisez déjà, avec un seul interlocuteur du début à la fin.</p>
+      </div>
+
+      <article class="carte-pile" style="--i:0">
+        <div class="texte">
+          <span class="badge"><i>01</i>Logiciels sur mesure</span>
+          <h3>Un logiciel construit pour votre métier.</h3>
+          <p>CRM, suivi des dossiers, devis, tableaux de bord&#8239;: un logiciel avec vos mots et vos étapes, qui grandit avec vous.</p>
+          <ul class="liste"><li>Vos étapes, votre vocabulaire</li><li>Au bureau et sur téléphone</li><li>Évolue avec votre entreprise</li></ul>
+          <a class="bouton or" href="#contact">Parlons-en <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visuel" style="--fond:linear-gradient(145deg,#4FD0FF,#1F6BFF 72%)"><img src="img/objets/code.png" alt="" width="685" height="470"></div>
+      </article>
+
+      <article class="carte-pile" style="--i:1">
+        <div class="texte">
+          <span class="badge"><i>02</i>Automatisation des tâches</span>
+          <h3>Les tâches répétitives se font seules.</h3>
+          <p>Courriels triés, documents classés, relances et rappels préparés, données saisies une seule fois. Vous gardez la décision.</p>
+          <ul class="liste"><li>Courriels et documents</li><li>Relances et rappels</li><li>Une seule saisie</li></ul>
+          <a class="bouton or" href="#contact">Parlons-en <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visuel" style="--fond:linear-gradient(145deg,#1A2A66,#05070F 80%)"><img src="img/objets/engrenage.png" alt="" width="596" height="578"></div>
+      </article>
+
+      <article class="carte-pile" style="--i:2">
+        <div class="texte">
+          <span class="badge"><i>03</i>Espaces clients</span>
+          <h3>Un espace en ligne pour vos clients.</h3>
+          <p>Vos clients retrouvent leurs documents, suivent l'avancement de leur dossier et vous transmettent leurs pièces, dans un espace protégé à vos couleurs.</p>
+          <ul class="liste"><li>Accès personnel et protégé</li><li>Documents et suivi des dossiers</li><li>Dépôt des pièces en quelques clics</li></ul>
+          <a class="bouton or" href="#contact">Parlons-en <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visuel" style="--fond:linear-gradient(145deg,#3A6BFF,#1238C9 75%)"><img src="img/objets/cadenas.png" alt="" width="532" height="732" style="width:min(42%,230px)"></div>
+      </article>
+
+      <article class="carte-pile" style="--i:3">
+        <div class="texte">
+          <span class="badge"><i>04</i>Intégration à vos outils</span>
+          <h3>Vos logiciels se parlent enfin.</h3>
+          <p>Messagerie, agenda, comptabilité, CRM, fichiers&#8239;: nous relions vos outils entre eux. Une information saisie une fois circule partout où elle sert.</p>
+          <ul class="liste"><li>Microsoft 365 et vos outils actuels</li><li>Données synchronisées</li><li>Sans tout changer</li></ul>
+          <a class="bouton or" href="#contact">Parlons-en <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visuel" style="--fond:linear-gradient(145deg,#25365E,#05070F 82%)"><img src="img/objets/integration.png" alt="" width="600" height="443"></div>
+      </article>
+
+      <article class="carte-pile" style="--i:4">
+        <div class="texte">
+          <span class="badge"><i>05</i>Assistants IA</span>
+          <h3>Un assistant relié à vos outils.</h3>
+          <p>Des assistants reliés à vos outils, dont Microsoft&nbsp;365, qui retrouvent une information ou préparent un brouillon pour vous.</p>
+          <ul class="liste"><li>Retrouve une information</li><li>Prépare vos brouillons</li><li>Relié à Microsoft 365</li></ul>
+          <a class="bouton or" href="#contact">Parlons-en <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visuel" style="--fond:linear-gradient(145deg,#2E5BFF,#4FD0FF)"><img src="img/objets/bulle.png" alt="" width="576" height="501"></div>
+      </article>
+
+      <article class="carte-pile" style="--i:5">
+        <div class="texte">
+          <span class="badge"><i>06</i>Conseil et diagnostic</span>
+          <h3>Savoir où l'IA vous fait gagner du temps.</h3>
+          <p>Nous regardons avec vous comment vous travaillez et repérons les tâches que l'intelligence artificielle peut alléger, sans toucher à ce qui fonctionne déjà.</p>
+          <ul class="liste"><li>Vos tâches passées en revue</li><li>Des priorités claires</li><li>Ce qui fonctionne reste en place</li></ul>
+          <a class="bouton or" href="#contact">Parlons-en <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="visuel" style="--fond:linear-gradient(145deg,#FFFFFF,#DDEBFF 78%)"><img src="img/objets/loupe.png" alt="" width="578" height="669" style="width:min(44%,250px)"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="marque-section" id="marque" aria-labelledby="titre-marque">
+    <div class="wrap">
+      <div class="tete">
+        <span class="sur">Image de marque</span>
+        <h2 id="titre-marque">Une image à la hauteur de <em class="or">votre travail</em>.</h2>
+        <p>Un bon outil mérite d'être vu. Nous travaillons aussi votre identité, votre message et votre vitrine en ligne, pour que tout parle d'une même voix.</p>
+      </div>
+      <div class="trio">
+        <article class="tuile">
+          <div class="scene-objet" style="--fond:linear-gradient(145deg,#1A2A66,#05070F 80%)"><img src="img/objets/palette.png" alt="" width="642" height="570"></div>
+          <div class="corps">
+            <span class="badge"><i>07</i>Branding</span>
+            <h3>Une identité claire et cohérente.</h3>
+            <p>Logo, charte graphique, plaquette&#8239;: une identité qui vous ressemble, du papier à l'écran.</p>
+            <ul class="liste"><li>Logo et déclinaisons</li><li>Charte graphique</li><li>Supports imprimés et numériques</li></ul>
+          </div>
+        </article>
+        <article class="tuile">
+          <div class="scene-objet" style="--fond:linear-gradient(145deg,#3A6BFF,#1238C9 75%)"><img src="img/objets/cible.png" alt="" width="701" height="540"></div>
+          <div class="corps">
+            <span class="badge"><i>08</i>Positionnement marketing</span>
+            <h3>Un message simple, repris partout.</h3>
+            <p>Clarifier à qui vous parlez, ce qui vous distingue et comment le dire, puis l'appliquer à chaque support.</p>
+            <ul class="liste"><li>Cible et promesse</li><li>Message et slogan</li><li>Site et réseaux alignés</li></ul>
+          </div>
+        </article>
+        <article class="tuile">
+          <div class="scene-objet" style="--fond:linear-gradient(145deg,#4FD0FF,#1F6BFF 72%)"><img src="img/objets/fenetre.png" alt="" width="661" height="563"></div>
+          <div class="corps">
+            <span class="badge"><i>09</i>Sites vitrines</span>
+            <h3>Votre activité présentée avec soin.</h3>
+            <p>Un site clair et soigné pour présenter votre commerce ou votre activité, lisible sur téléphone comme sur ordinateur.</p>
+            <ul class="liste"><li>Clair et rapide</li><li>Lisible sur téléphone</li><li>À vos couleurs</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="respiration" id="demarche" aria-labelledby="titre-demarche">
+    <div class="cadre-creme">
+      <div class="tete-centre">
+        <span class="sur">Comment nous travaillons</span>
+        <h2 id="titre-demarche">Quatre étapes, <em>un seul interlocuteur</em></h2>
+        <p class="intro">Dans cet ordre, pour un outil qui sert vraiment. À la fin, c'est vous qui avez les clés.</p>
+      </div>
+      <ol class="etapes">
+        <li class="etape"><span class="num"><b>1</b>Étape 1</span><div class="image"><img src="img/objets/bulle.png" alt="" width="576" height="501"></div><h3>Écouter</h3><p>Comprendre votre métier et vos priorités.</p></li>
+        <li class="etape"><span class="num"><b>2</b>Étape 2</span><div class="image"><img src="img/objets/loupe.png" alt="" width="578" height="669" style="width:44%"></div><h3>Analyser</h3><p>Repérer les tâches que l'IA peut alléger.</p></li>
+        <li class="etape"><span class="num"><b>3</b>Étape 3</span><div class="image"><img src="img/objets/engrenage.png" alt="" width="596" height="578"></div><h3>Construire</h3><p>Concevoir l'outil et le tester avec vous.</p></li>
+        <li class="etape"><span class="num"><b>4</b>Étape 4</span><div class="image"><img src="img/objets/cle.png" alt="" width="767" height="439" style="width:78%"></div><h3>Accompagner</h3><p>Vous remettre les clés, puis faire évoluer l'outil avec vous.</p></li>
+      </ol>
+
+      <div class="avantages" aria-labelledby="titre-avantages">
+        <div>
+          <span class="sur">Pourquoi Varendel IA</span>
+          <h2 id="titre-avantages">Vos avantages</h2>
+          <p class="intro">Un seul interlocuteur, qui connaît le terrain et reste à vos côtés une fois l'outil en place.</p>
+        </div>
+        <ul>
+          <li><b>Un interlocuteur unique</b><span>de l'idée à la mise en service.</span></li>
+          <li><b>Des outils construits pour votre métier</b><span>plutôt que des solutions toutes faites.</span></li>
+          <li><b>La simplicité</b><span>des outils clairs, faciles à prendre en main.</span></li>
+          <li><b>La protection de vos données</b><span>dans le respect de la loi suisse sur la protection des données.</span></li>
+          <li><b>Un accompagnement dans la durée</b><span>pour faire évoluer l'outil avec vous.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="apropos" id="apropos" aria-labelledby="titre-apropos">
+    <div class="wrap grille2">
+      <figure>
+        <div class="arche"><img src="img/jonathan.jpg" alt="Portrait de Jonathan Ozkan" width="1100" height="1468"></div>
+        <figcaption><b>Jonathan Ozkan</b>Fondateur de Varendel IA</figcaption>
+      </figure>
+      <div class="texte">
+        <span class="sur">Qui sommes-nous</span>
+        <h2 id="titre-apropos">À propos de Varendel IA</h2>
+        <p>Varendel IA accompagne les entreprises, les commerces et les indépendants qui veulent gagner du temps grâce à l'intelligence artificielle. Nous partons de votre quotidien, de vos dossiers, de vos courriels et de vos outils, pour concevoir des solutions simples, sûres et vraiment utiles.</p>
+        <p>Fondée par Jonathan Ozkan, qui a construit et mis en place toute l'infrastructure numérique de son groupe, du conseil en assurances au conseil fiscal&#8239;: logiciel de gestion, espace client, automatisations et assistants. Varendel IA met cette expérience de terrain au service de votre entreprise.</p>
+        <div class="devise"><strong>LUX EX NUMERIS</strong><span>La lumière naît des nombres.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="questions" id="questions" aria-labelledby="titre-questions">
+    <div class="wrap grille2">
+      <div class="gauche">
+        <span class="sur">Questions fréquentes</span>
+        <h2 id="titre-questions">Avant de nous appeler</h2>
+        <p>Les questions que l'on nous pose le plus souvent. Pour le reste, un appel suffit.</p>
+      </div>
+      <div class="faq">
+        <details open><summary>Faut-il être une grande entreprise&#8239;?</summary><p>Non. Varendel IA travaille avec les entreprises, les commerces et les indépendants. Un petit outil peut rendre service tous les jours.</p></details>
+        <details><summary>Devons-nous changer nos logiciels actuels&#8239;?</summary><p>Pas forcément. Nous partons de vos outils et de votre façon de travailler, et nous les relions entre eux plutôt que de tout remplacer.</p></details>
+        <details><summary>Qui garde la décision&#8239;?</summary><p>Vous. L'automatisation prépare le travail, vous validez ce qui part en votre nom.</p></details>
+        <details><summary>Et nos données&#8239;?</summary><p>Elles restent les vôtres. Nous travaillons dans le respect de la loi suisse sur la protection des données.</p></details>
+        <details><summary>Pouvez-vous aussi revoir notre image&#8239;?</summary><p>Oui. Le branding et le positionnement marketing font partie de nos services&#8239;: logo, charte graphique, message et site vitrine.</p></details>
+        <details><summary>Comment commencer&#8239;?</summary><p>Par un appel. Vous nous décrivez votre besoin, nous vous disons ce qui est possible et comment nous travaillerions ensemble.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="titre-contact">
+    <div class="wrap grille2">
+      <div class="gauche">
+        <span class="sur">Contact</span>
+        <h2 id="titre-contact">Parlons de <em class="or">votre projet</em></h2>
+        <p>Contactez-nous pour une solution sur mesure, adaptée à votre métier. Vous gardez les clés, nous faisons le reste.</p>
+        <div class="fiche">
+          <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3.2l1.6 4.4-2.2 1.4a11 11 0 0 0 7.6 7.6l1.4-2.2L21 15.8V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg><a href="tel:+41791019926" id="tel">+41 79 101 99 26</a><button class="copier" type="button" id="copier-tel" data-copier="+41 79 101 99 26">Copier</button></div>
+          <div class="ligne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Vaud, Suisse</span></div>
+        </div>
+      </div>
+      <div class="cle"><img src="img/objets/cle-grande.png" alt="Clé de Varendel IA, avec l'écu au griffon dans l'anneau" width="1362" height="771"></div>
+    </div>
+  </section>
+</main>
+
+<hr class="filet">
+<footer class="pied">
+  <div class="wrap">
+    <a class="logo-pied" href="#haut" aria-label="Varendel IA, retour en haut"><img src="img/logo-complet.png" alt="Logo de Varendel IA" width="440" height="740"></a>
+    <div>© 2026 Varendel IA · Confiez-nous les clés de votre transformation.<br>Ce site n'utilise ni cookies ni outil de mesure d'audience.</div>
+    <details>
+      <summary>Mentions légales</summary>
+      <p>Éditeur du site&#8239;: Varendel IA, Jonathan Ozkan. Vaud, Suisse. Contact&#8239;: +41 79 101 99 26.</p>
+    </details>
+  </div>
+</footer>
+
+<a class="flottant cache" href="#contact" id="flottant">Parlons de votre projet <span class="rond" aria-hidden="true">→</span></a>
+
+<script>
+(() => {
+  // Guillochis derrière le blason : bandes de courbes ondulées entrelacées, tracées une fois, en or très léger (gravure de billet).
+  const gc = document.getElementById('guilloche');
+  if (gc && gc.getContext) {
+    const x = gc.getContext('2d'), c = gc.width / 2;
+    x.lineWidth = 1.1;
+    const bandes = [[250, 22, 14, 30, .15], [395, 26, 18, 40, .12], [560, 30, 22, 48, .09], [700, 18, 26, 36, .06]]; // rayon, amplitude, lobes, courbes, opacité
+    for (const [R, A, n, m, o] of bandes) {
+      x.strokeStyle = 'rgba(214,186,130,' + o + ')';
+      for (let k = 0; k < m; k++) {
+        const ph = k * 2 * Math.PI / m;
+        x.beginPath();
+        for (let i = 0; i <= 900; i++) {
+          const t = i / 900 * 2 * Math.PI, r = R + A * Math.sin(n * t + ph);
+          i ? x.lineTo(c + r * Math.cos(t), c + r * Math.sin(t)) : x.moveTo(c + r * Math.cos(t), c + r * Math.sin(t));
+        }
+        x.stroke();
+      }
+    }
+  }
+
+  // Carte « Décrivez une tâche » : exemples écrits d'avance, ou démarche générale reprenant le texte saisi.
+  const EXEMPLES = {
+    factures: { titre: 'Exemple : relancer les factures impayées', etapes: [
+      ['Repérer', 'Chaque matin, l’outil repère les factures échues dans votre comptabilité ou votre tableau.'],
+      ['Préparer', 'Il prépare un rappel personnalisé, au ton qui convient à chaque client.'],
+      ['Valider', 'Vous relisez et validez d’un clic, rien ne part sans vous.'],
+      ['Suivre', 'Les paiements reçus sont pointés et la liste se met à jour seule.']] },
+    documents: { titre: 'Exemple : classer les documents reçus', etapes: [
+      ['Recevoir', 'Les pièces arrivent par courriel, par scan ou par l’espace client.'],
+      ['Reconnaître', 'L’outil reconnaît le type de document et le dossier concerné.'],
+      ['Ranger', 'Chaque pièce est renommée et rangée au bon endroit.'],
+      ['Signaler', 'Vous voyez tout de suite ce qui manque et ce qui reste à traiter.']] },
+    offres: { titre: 'Exemple : préparer les offres', etapes: [
+      ['Partir de la demande', 'La demande du client et vos tarifs servent de base.'],
+      ['Remplir', 'L’offre est remplie à votre modèle, sans ressaisie.'],
+      ['Relire', 'Vous la relisez et l’ajustez avant envoi.'],
+      ['Relancer', 'Sans réponse après le délai choisi, une relance est préparée.']] },
+    questions: { titre: 'Exemple : répondre aux questions fréquentes', etapes: [
+      ['Rassembler', 'Vos réponses, vos horaires et vos conditions sont réunis en un seul endroit.'],
+      ['Répondre', 'Un assistant IA répond à partir de ces seules informations.'],
+      ['Transmettre', 'Les demandes particulières vous sont transmises.'],
+      ['Apprendre', 'Vous voyez ce qui est demandé le plus souvent.']] },
+  };
+  const titre = document.getElementById('plan-titre'), liste = document.getElementById('plan-etapes');
+  const puces = [...document.querySelectorAll('.puce')], champ = document.getElementById('tache');
+  const romains = ['I', 'II', 'III', 'IV'];
+  function afficher(t, etapes) {
+    titre.textContent = t; liste.replaceChildren();
+    etapes.forEach(([nom, texte], i) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = romains[i] + '. ' + nom; li.append(b, document.createTextNode(texte)); liste.append(li); });
+  }
+  function choisir(cle) { puces.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.ex === cle))); afficher(EXEMPLES[cle].titre, EXEMPLES[cle].etapes); }
+  puces.forEach(p => p.addEventListener('click', () => { champ.value = ''; choisir(p.dataset.ex); }));
+  document.getElementById('atelier').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const t = champ.value.trim().replace(/\s+/g, ' ');
+    if (!t) { const actif = puces.find(p => p.getAttribute('aria-pressed') === 'true'); choisir(actif ? actif.dataset.ex : 'factures'); return; }
+    puces.forEach(p => p.setAttribute('aria-pressed', 'false'));
+    const court = t.length > 90 ? t.slice(0, 87) + '…' : t;
+    afficher('Votre tâche : « ' + court + ' »', [
+      ['Écouter', 'Vous nous montrez comment vous le faites aujourd’hui, étape par étape.'],
+      ['Analyser', 'Nous repérons ce qui peut se faire seul et ce qui doit rester entre vos mains.'],
+      ['Construire', 'Nous construisons l’outil, relié à vos fichiers et à vos logiciels actuels.'],
+      ['Accompagner', 'Vous le testez, nous l’ajustons, puis nous restons à vos côtés.']]);
+  });
+  choisir('factures');
+
+  // Onglets des exemples, avec la loupe qui grossit le détail utile.
+  const LOUPES = {
+    crm: ['Relance prête', 'À valider', '', 'votre-entreprise › tâches du jour'],
+    pieces: ['3 pièces manquantes', 'Rappel prêt', 'manque', 'espace-client › dossier annuel'],
+    site: ['Ouvert aujourd’hui', '9 h – 18 h 30', 'ok', 'votre-commerce.ch'],
+  };
+  const onglets = [...document.querySelectorAll('.onglet')];
+  function activer(o) {
+    onglets.forEach(x => { const on = x === o; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    const [b, et, cl, adr] = LOUPES[o.id.slice(2)];
+    const l = document.getElementById('lentille'); l.innerHTML = '';
+    const d = document.createElement('div'), bb = document.createElement('b'), s = document.createElement('span');
+    bb.textContent = b; s.className = 'etiquette' + (cl ? ' ' + cl : ''); s.textContent = et; d.append(bb, s); l.append(d);
+    document.getElementById('adresse').textContent = adr;
+  }
+  onglets.forEach((o, i) => {
+    o.addEventListener('click', () => activer(o));
+    o.addEventListener('keydown', ev => {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      const n = onglets[(i + (ev.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length]; activer(n); n.focus();
+    });
+  });
+
+  // Copier le numéro de téléphone.
+  document.querySelectorAll('[data-copier]').forEach(b => b.addEventListener('click', () => {
+    const fait = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copier'; }, 1800); };
+    const choisirTexte = () => { const s = getSelection(), r = document.createRange(); r.selectNodeContents(document.getElementById('tel')); s.removeAllRanges(); s.addRange(r); fait('Sélectionné'); };
+    try { navigator.clipboard.writeText(b.dataset.copier).then(() => fait('Copié'), choisirTexte); } catch (err) { choisirTexte(); }
+  }));
+
+  // Le bouton flottant n'apparaît qu'une fois la carte « Décrivez une tâche » passée, et s'efface dès que la section Contact arrive à l'écran.
+  const flottant = document.getElementById('flottant'), contact = document.getElementById('contact'), atelier = document.getElementById('atelier');
+  const majFlottant = () => flottant.classList.toggle('cache', atelier.getBoundingClientRect().bottom > 0 || contact.getBoundingClientRect().top < innerHeight * .8);
+  addEventListener('scroll', majFlottant, { passive: true });
+  addEventListener('resize', majFlottant);
+  majFlottant();
+})();
+</script>
+<!-- lumieres -->
+<script>
+// Lumières (16.12, « appliquer l'effet lumineux et de couleur par le thème », d'après un reel de nuit bleue) : thème permanent.
+// Ouverture : ciel étoilé dense, paillettes de couleur, grosses lueurs floues. Toute la page, derrière le contenu : lueurs et paillettes plus rares, en léger relief au défilement.
+(() => {
+  const ciel = document.getElementById('lumieres-ciel'), page = document.getElementById('lumieres-page'), ouverture = document.querySelector('.ouverture');
+  if (!ciel || !page || !ouverture || !ciel.getContext) return;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.5), h = (a, b) => a + Math.random() * (b - a);
+  const cc = ciel.getContext('2d'), cp = page.getContext('2d');
+
+  const COULEURS = [[255, 84, 96], [255, 150, 60], [255, 206, 120], [255, 96, 180], [80, 220, 255], [150, 190, 255], [255, 255, 255]];
+  const paillette = ([r, g, b]) => { // point net à cœur blanc
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d'), d = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    d.addColorStop(0, 'rgba(255,255,255,1)'); d.addColorStop(.2, `rgba(${r},${g},${b},.95)`); d.addColorStop(.5, `rgba(${r},${g},${b},.28)`); d.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = d; x.fillRect(0, 0, 32, 32); return c;
+  };
+  const halo = ([r, g, b]) => { // lumière floue, comme une guirlande hors champ
+    const c = document.createElement('canvas'); c.width = c.height = 96;
+    const x = c.getContext('2d'), d = x.createRadialGradient(48, 48, 0, 48, 48, 48);
+    d.addColorStop(0, `rgba(${r},${g},${b},.6)`); d.addColorStop(.55, `rgba(${r},${g},${b},.34)`); d.addColorStop(.8, `rgba(${r},${g},${b},.1)`); d.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = d; x.fillRect(0, 0, 96, 96); return c;
+  };
+  const P = COULEURS.map(paillette), B = COULEURS.map(halo);
+  const pioche = (t) => t[Math.floor(Math.random() * t.length)];
+  // les bleus dominent ; le chaud reste des touches
+  const tirage = () => Math.random() < .55 ? pioche([4, 5, 5, 6]) : pioche([0, 1, 2, 3]);
+
+  let W = 0, H = 0, VW = 0, VH = 0, haut = { e: [], p: [], b: [] }, bas = { e: [], p: [], b: [] };
+  const peupler = (w, hh, dens) => ({
+    e: Array.from({ length: Math.round(w * hh / dens.e) }, () => ({ x: Math.random() * w, y: Math.random() * hh, r: h(.4, 1.3), a: h(.25, .95), v: h(.6, 2.6), q: h(0, 6.3) })),
+    p: Array.from({ length: dens.p }, () => ({ x: Math.random() * w, y: Math.random() * hh, t: h(4, dens.tp), s: P[tirage()], v: h(.5, 2), q: h(0, 6.3), dx: h(-5, 5), dy: h(-7, -1) })),
+    b: Array.from({ length: dens.b }, () => ({ x: Math.random() * w, y: Math.random() * hh, t: h(dens.tb * .35, dens.tb), s: B[tirage()], a: h(.22, .55), v: h(.15, .5), q: h(0, 6.3), dx: h(-4, 4), dy: h(-3, 3) })),
+  });
+  const dimensionner = () => {
+    W = ouverture.clientWidth; H = ciel.clientHeight; VW = innerWidth; VH = innerHeight;
+    for (const [c, w, hh] of [[ciel, W, H], [page, VW, VH]]) { c.width = Math.round(w * DPR); c.height = Math.round(hh * DPR); }
+    const petit = W < 760;
+    haut = peupler(W, H, petit ? { e: 1500, p: 80, tp: 13, b: 10, tb: 110 } : { e: 1900, p: 220, tp: 17, b: 24, tb: 190 });
+    bas = peupler(VW, VH, petit ? { e: 4200, p: 26, tp: 11, b: 5, tb: 100 } : { e: 5200, p: 60, tp: 14, b: 11, tb: 170 });
+  };
+
+  const bouger = (o, w, hh, dt) => {
+    for (const p of o.p) { p.x += p.dx * dt; p.y += p.dy * dt; if (p.y < -20) { p.y = hh + 10; p.x = Math.random() * w; } if (p.x < -20) p.x = w + 10; if (p.x > w + 20) p.x = -10; }
+    for (const b of o.b) { b.x += b.dx * dt; b.y += b.dy * dt; if (b.x < -b.t) b.x = w + b.t / 2; if (b.x > w + b.t) b.x = -b.t / 2; if (b.y < -b.t) b.y = hh + b.t / 2; if (b.y > hh + b.t) b.y = -b.t / 2; }
+  };
+  const peindre = (x, o, w, hh, temps, decal) => {
+    x.setTransform(DPR, 0, 0, DPR, 0, 0); x.clearRect(0, 0, w, hh);
+    const y = (v) => decal ? ((v - decal) % hh + hh) % hh : v;
+    x.globalCompositeOperation = 'lighter';
+    for (const b of o.b) { x.globalAlpha = calme ? b.a : b.a * (.7 + .3 * Math.sin(temps * b.v + b.q)); x.drawImage(b.s, b.x - b.t / 2, y(b.y) - b.t / 2, b.t, b.t); }
+    x.globalCompositeOperation = 'source-over'; x.fillStyle = '#EEF5FF';
+    for (const e of o.e) { x.globalAlpha = calme ? e.a : e.a * (.5 + .5 * Math.sin(temps * e.v + e.q)); x.fillRect(e.x, y(e.y), e.r * 1.6, e.r * 1.6); }
+    x.globalCompositeOperation = 'lighter';
+    for (const p of o.p) { const k = calme ? .85 : .4 + .6 * Math.abs(Math.sin(temps * p.v + p.q)); x.globalAlpha = k; const t = p.t * (.7 + .3 * k); x.drawImage(p.s, p.x - t / 2, y(p.y) - t / 2, t, t); }
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  };
+
+  let enVue = true, avant = performance.now(), temps = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { enVue = e[0].isIntersecting; }, { rootMargin: '200px' }).observe(ouverture);
+  const image = (dt) => {
+    if (!calme) { if (enVue) bouger(haut, W, H, dt); bouger(bas, VW, VH, dt); }
+    if (enVue) peindre(cc, haut, W, H, temps, 0);
+    peindre(cp, bas, VW, VH, temps, scrollY * .12);
+  };
+  const boucle = (n) => { const dt = Math.min(.05, (n - avant) / 1000); avant = n; temps += dt; image(dt); requestAnimationFrame(boucle); };
+
+  dimensionner();
+  let attente; addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(() => { dimensionner(); if (calme) image(0); }, 150); });
+  if (calme) { image(0); addEventListener('scroll', () => image(0), { passive: true }); } else requestAnimationFrame(boucle);
+})();
+</script>
+<!-- fin lumieres -->
+
+</body>
+</html>
