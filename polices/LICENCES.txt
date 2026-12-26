@@ -1,0 +1,7 @@
+Polices du site Varendel IA (version écran, 28.11.2026)
+
+Instrument Sans (titres et texte) et Instrument Serif (italique d'accent) viennent de Google Fonts.
+Elles sont sous licence SIL Open Font License 1.1 : usage libre, y compris commercial et sur un site public.
+Texte de la licence : https://openfontlicense.org
+
+Cinzel reste la police du logo (lettrage VARENDEL IA), voir OFL.txt.
